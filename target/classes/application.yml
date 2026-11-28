@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        name: ICPCLABSESSION
+
+spring:
+  application:
+    name: icpc-lab
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:icpc_lab}?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:xyw0509xyw}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 4
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+        jdbc:
+          batch_size: 50
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+  web:
+    resources:
+      cache:
+        period: 0
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 60MB
+
+logging:
+  level:
+    root: info
+    cn.scuec.icpc: info
+    org.hibernate.SQL: warn
+
+app:
+  name: 中南民族大学 ICPC 协会实验室管理系统
+  version: 1.0.0
+  upload-dir: ./uploads
+  backup-dir: ./backups

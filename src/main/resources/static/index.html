@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中南民族大学 ICPC 协会实验室管理系统</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="login-view" class="login-wrap">
+    <div class="login-art">
+      <div class="login-art-inner">
+        <div class="brand-mark">ICPC</div>
+        <h1>ICPC 协会<br>实验室管理系统</h1>
+        <p>中南民族大学 · 竞赛训练 · 会员管理 · 赛事组织 · 财务资产</p>
+        <ul class="login-points">
+          <li>会员全生命周期与学期考核</li>
+          <li>知识点题库、训练打卡与模拟赛</li>
+          <li>组队能力评估、XCPC 排名与赛站分配</li>
+          <li>财务双审批、公告定向、报表导出</li>
+        </ul>
+      </div>
+    </div>
+    <div class="login-panel">
+      <form id="login-form" autocomplete="on">
+        <h2>账号登录</h2>
+        <p class="muted">请使用协会分配的账号登录，初始密码 123456</p>
+        <label>账号<input id="login-username" name="username" placeholder="如 president" required></label>
+        <label>密码<input id="login-password" name="password" type="password" placeholder="请输入密码" required></label>
+        <div id="login-error" class="form-error"></div>
+        <button class="btn btn-primary btn-block" type="submit">登 录</button>
+      </form>
+      <div class="demo-accounts">
+        <div class="demo-title">演示账号（点击填入）</div>
+        <div class="demo-grid" id="demo-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="shell-view" class="shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="brand-mark small">ICPC</span>
+        <div><strong>ICPC 协会</strong><small>实验室管理系统</small></div>
+      </div>
+      <nav id="side-nav"></nav>
+      <div class="side-foot">v1.0 · 中南民族大学</div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div class="crumb" id="crumb">工作台</div>
+        <div class="top-actions">
+          <button class="btn btn-ghost icon-btn" id="btn-refresh" title="刷新">⟳</button>
+          <button class="btn btn-ghost icon-btn" id="btn-bell" title="消息">🔔<span id="unread-badge" class="badge hidden">0</span></button>
+          <div class="user-chip">
+            <div class="avatar" id="user-avatar">管</div>
+            <div class="user-meta"><strong id="user-name">—</strong><small id="user-role">—</small></div>
+          </div>
+          <button class="btn btn-ghost" id="btn-logout">退出</button>
+        </div>
+      </header>
+      <main id="content" class="content"></main>
+    </div>
+  </div>
+
+  <div id="drawer" class="drawer hidden">
+    <div class="drawer-head"><strong>消息中心</strong><button class="btn btn-ghost" id="drawer-close">✕</button></div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+</div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

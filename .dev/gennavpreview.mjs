@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+const root = 'E:/JavaProject/UMLProgram/';
+const base = 'file:///' + root.replaceAll('\\','/') + 'src/main/resources/static/assets/';
+let html = fs.readFileSync(root + 'src/main/resources/static/index.html', 'utf8');
+html = html.replaceAll('/assets/', base);
+const rd = (f) => JSON.parse(fs.readFileSync(root + '.dev/' + f, 'utf8'));
+const fx = { '/api/auth/me': rd('me.json'), '/api/dashboard': rd('dash.json'), '/api/todos': rd('todos.json'), '/api/notifications/unread-count': rd('unread.json') };
+const stub = '<script>window.__FIX=' + JSON.stringify(fx) + ';window.fetch=async function(u,o){var k=String(u).split("?")[0];var v=window.__FIX[k]||{code:0,message:"ok",data:{items:[],total:0}};return {ok:true,status:200,headers:{get:function(){return "application/json";}},json:async function(){return v;},text:async function(){return JSON.stringify(v);}};};</script>';
+html = html.replace('<body>', '<body>' + stub);
+fs.writeFileSync(root + '.dev/navpreview.html', html);
+const search = '<script>setTimeout(function(){var s=document.getElementById("nav-search");s.value="财务";s.dispatchEvent(new Event("input"));},900);</script>';
+fs.writeFileSync(root + '.dev/navpreview-search.html', html.replace('</body>', search + '</body>'));
+console.log('generated');

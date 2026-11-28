@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const root='E:/JavaProject/UMLProgram/.dev/';
+let html=fs.readFileSync('E:/JavaProject/UMLProgram/src/main/resources/static/index.html','utf8');
+html=html.replaceAll('/assets/','assets/');
+const f=(n)=>JSON.parse(fs.readFileSync(root+n,'utf8'));
+const fx={ '/api/auth/me': f('me.json'), '/api/dashboard': f('dash.json'), '/api/meta/schema/members': f('schema-members.json'), '/api/crud/members': f('crud-members.json'), '/api/crud/departments': f('crud-departments.json'), '/api/todos': f('todos.json'), '/api/notifications/unread-count': f('unread.json') };
+const stub='<script>window.__FIX='+JSON.stringify(fx)+';location.hash="#/members";window.fetch=async function(u,o){var k=String(u).split("?")[0];var v=window.__FIX[k]||{code:0,message:"ok",data:{items:[],total:0}};return {ok:true,status:200,headers:{get:function(){return "application/json";}},json:async function(){return v;},text:async function(){return JSON.stringify(v);}};};</script>';
+html=html.replace('<script src="assets/app.js"></script>', stub+'\n  <script src="assets/app.js"></script>');
+fs.writeFileSync(root+'preview-list.html',html);
+console.log('ok');
