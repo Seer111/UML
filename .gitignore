@@ -1,0 +1,45 @@
+# ===== Maven 构建产物 =====
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+dependency-reduced-pom.xml
+.flattened-pom.xml
+build.log
+
+# ===== 日志 =====
+*.log
+logs/
+app.log
+
+# ===== IDE / 编辑器 =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*~
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ===== JVM 崩溃日志 =====
+hs_err_pid*
+replay_pid*
+
+# ===== 本地环境配置（不要提交敏感信息）=====
+.env
+.env.local
+application-local.yml
+application-local.properties
+src/main/resources/application-local.*
+
+# ===== 开发调试产物（非源码）=====
+.dev/
+.dsh-vision-router/
